@@ -384,7 +384,7 @@ defmodule ApiAccounts.Dynamo do
         decode_task = Task.async(fn -> Enum.map(items, &decode(&1, mod)) end)
 
         opts
-        |> Keyword.put(:exclusive_start_key, start_key)
+        |> Keyword.put(:exclusive_start_key, ExAws.Dynamo.Encoded.attributes(start_key))
         |> do_paginated_query(type, mod, [decode_task | acc])
 
       {:ok, %{"Items" => [_ | _] = items}} ->
