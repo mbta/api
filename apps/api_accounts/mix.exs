@@ -56,7 +56,7 @@ defmodule ApiAccounts.Mixfile do
       {:req, "~> 0.7"},
       {:jason, "~> 1.0"},
       {:comeonin, "~> 5.1"},
-      {:bcrypt_elixir, "~> 3.1"},
+      {:bcrypt_elixir, "~> 4.0"},
       {:uuid, "~> 1.1"},
       {:bamboo, "~> 2.5"},
       {:bamboo_ses, "~> 0.5"},
