@@ -12,7 +12,7 @@ defmodule Parse.Facility.Property do
     %Property{
       name: copy(row["property_id"]),
       facility_id: copy(row["facility_id"]),
-      value: decode_value(row["value"], row["property_id"])
+      value: decode_value(copy(row["value"]), row["property_id"])
     }
   end
 
