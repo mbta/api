@@ -31,5 +31,21 @@ defmodule Parse.Facility.PropertyTest do
                }
              ]
     end
+
+    test "properly parses newlines in alternate service text" do
+      blob =
+        ~s(
+"facility_id","property_id","value"
+"park-001","alternate-service-text","Take the ramp to the parking lot.\\nTo board: Take the path near the accessible drop-off/pick-up area.")
+
+      assert parse(blob) == [
+               %Property{
+                 name: "alternate-service-text",
+                 facility_id: "park-001",
+                 value:
+                   "Take the ramp to the parking lot.\nTo board: Take the path near the accessible drop-off/pick-up area."
+               }
+             ]
+    end
   end
 end

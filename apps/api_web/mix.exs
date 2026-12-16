@@ -62,12 +62,12 @@ defmodule ApiWeb.Mixfile do
     [
       {:phoenix, "~> 1.7"},
       {:phoenix_view, "~> 2.0"},
-      {:phoenix_html, "~> 4.3"},
+      {:phoenix_html, "~> 4.4"},
       {:phoenix_html_helpers, "~> 1.0"},
       {:phoenix_live_view, "~> 1.1"},
       {:bandit, "~> 1.12"},
       {:ja_serializer, github: "mbta/ja_serializer", branch: "master"},
-      {:timex, "~> 3.7"},
+      {:timex, "~> 4.0"},
       {:corsica, "~> 2.1"},
       {:state_mediator, in_umbrella: true},
       {:health, in_umbrella: true},
@@ -83,7 +83,7 @@ defmodule ApiWeb.Mixfile do
       {:stream_data, "~> 1.2", only: :test},
       {:sobelow, "~> 0.11", only: :dev, runtime: false},
       {:recaptcha, git: "https://github.com/samueljseay/recaptcha.git", ref: "71cd746be987f6834c1a933f5d2f934350e55060"},
-      {:sentry, "~> 11.0"},
+      {:sentry, "~> 14.1"},
       {:qr_code, "~> 3.0"},
       {:nimble_totp, "~> 1.0"}
     ]

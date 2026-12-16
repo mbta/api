@@ -49,8 +49,9 @@ defmodule StateMediator.Mixfile do
       {:fetch, in_umbrella: true},
       {:lasso, "~> 0.1.1-pre", only: :test},
       {:goth, "~> 1.3"},
-      {:hackney, "~> 1.18"},
-      {:timex, "~> 3.7"},
+      # HTTP client for ExAws (see apps/api_accounts/config/config.exs)
+      {:req, "~> 0.7"},
+      {:timex, "~> 4.0"},
       {:emqtt_failover, "~> 0.3"},
       {:mox, "~> 1.0", only: :test}
     ]

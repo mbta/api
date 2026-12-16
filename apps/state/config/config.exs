@@ -167,6 +167,9 @@ config :state, :shape,
 # "canonical" set of stops for a route
 config :state, :stops_on_route,
   route_pattern_prefix_overrides: %{
+    # All trips of Boat-F1 have Boat-F2H as an added route, so without this
+    # override they are not considered canonical for Boat-F1
+    "Boat-F1-" => true,
     "Green-C-835" => false,
     "Green-C-836" => false,
     # Green-D patterns that go to North Station
@@ -174,6 +177,8 @@ config :state, :stops_on_route,
     "Green-D-841-1" => false,
     # Green-E patterns that go to/from Union Square
     "Green-E-885-" => false,
+    # Green-E canonical trips with Symphony
+    "Green-E-C1-" => true,
     # Foxboro via Fairmount trips
     "CR-Franklin-Foxboro-" => true,
     # Rockport Branch shuttles
@@ -864,5 +869,10 @@ config :state, :stops_on_route,
       "71186"
     ]
   }
+
+# Configuration for StopEvent state
+config :state, State.StopEvent,
+  # Retention period in seconds (default: 2 hours = 7200 seconds)
+  retention_seconds: 7200
 
 import_config "#{config_env()}.exs"

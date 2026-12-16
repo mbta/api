@@ -15,8 +15,6 @@ defmodule ApiWeb.StopEventController do
   @includes ~w(trip stop route vehicle schedule)
   @pagination_opts [:offset, :limit, :order_by]
   @description """
-  ## Queries against this path do not yet return results
-
   Stop events represent the actual arrival and departure times of vehicles at stops along their trips.
 
   Stop events are unique to the start_date, trip_id, route_id, vehicle_id, and stop_sequence.
@@ -51,7 +49,7 @@ defmodule ApiWeb.StopEventController do
       "filter[stop]",
       :query,
       :string,
-      "Filter by stop ID. #{comma_separated_list()}.",
+      "Filter by stop or parent station ID. #{comma_separated_list()}.",
       example: "2231"
     )
 
@@ -79,8 +77,7 @@ defmodule ApiWeb.StopEventController do
     response(400, "Bad Request", Schema.ref(:BadRequest))
     response(403, "Forbidden", Schema.ref(:Forbidden))
     response(429, "Too Many Requests", Schema.ref(:TooManyRequests))
-    tag("StopEvents 🧪")
-    summary("experimental")
+    tag("StopEvents")
   end
 
   def index_data(conn, params) do
@@ -112,7 +109,13 @@ defmodule ApiWeb.StopEventController do
         Map.put(acc, :trip_ids, Params.split_on_comma(trip_ids))
 
       {"stop", stop_ids}, acc ->
-        Map.put(acc, :stop_ids, Params.split_on_comma(stop_ids))
+        stop_ids =
+          stop_ids
+          |> Params.split_on_comma()
+          |> State.Stop.location_type_0_ids_by_parent_ids()
+          |> Enum.uniq()
+
+        Map.put(acc, :stop_ids, stop_ids)
 
       {"route", route_ids}, acc ->
         Map.put(acc, :route_ids, Params.split_on_comma(route_ids))
@@ -155,7 +158,7 @@ defmodule ApiWeb.StopEventController do
       :id,
       :path,
       :string,
-      "Unique identifier for stop event (trip_id-route_id-vehicle_id-stop_sequence)"
+      "Unique identifier for stop event (start_date-route_id-trip_id-vehicle_id-stop_sequence)"
     )
 
     include_parameters()
@@ -167,8 +170,7 @@ defmodule ApiWeb.StopEventController do
     response(403, "Forbidden", Schema.ref(:Forbidden))
     response(404, "Not Found", Schema.ref(:NotFound))
     response(429, "Too Many Requests", Schema.ref(:TooManyRequests))
-    tag("StopEvents 🧪")
-    summary("experimental")
+    tag("StopEvents")
   end
 
   def show_data(_conn, %{"id" => id}) do
