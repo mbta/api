@@ -78,7 +78,7 @@ defmodule ApiWeb.Mixfile do
       {:logster, "~> 1.1"},
       {:phoenix_swagger, "~> 0.8"},
       {:ex_json_schema, "~> 0.11.1"},
-      {:diskusage_logger, "~> 0.2", only: :prod},
+      {:diskusage_logger, "~> 2.0", only: :prod},
       {:jason, "~> 1.4"},
       {:stream_data, "~> 1.2", only: :test},
       {:sobelow, "~> 0.11", only: :dev, runtime: false},
